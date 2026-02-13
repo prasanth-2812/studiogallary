@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, X, Maximize2, ArrowLeft, Trash2 } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { getAlbumById, addImageToAlbum, updateAlbumTitle, updateAlbumCover } from '../utils/storage';
+import { getAlbumById, addImageToAlbum, updateAlbumTitle, updateAlbumCover, deleteImageFromAlbum } from '../utils/storage';
 import UploadWidget from '../components/UploadWidget';
 import { useAdmin } from '../context/AdminContext';
 import { ImageIcon } from 'lucide-react';
@@ -61,6 +61,17 @@ const Gallery = () => {
                 document.body.removeChild(a);
             })
             .catch(err => console.error('Download failed', err));
+    };
+
+    const handleDelete = (imgId) => {
+        if (window.confirm('Are you sure you want to delete this image?')) {
+            if (deleteImageFromAlbum(id, imgId)) {
+                setAlbum(getAlbumById(id));
+                if (selectedImg && selectedImg.id === imgId) {
+                    setSelectedImg(null);
+                }
+            }
+        }
     };
 
     return (
@@ -124,20 +135,29 @@ const Gallery = () => {
                             <img
                                 src={img.url}
                                 alt={img.title}
-                                className="w-full h-auto grayscale hover:grayscale-0 transition-all duration-700"
+                                className="w-full h-auto transition-all duration-700"
                             />
 
                             {/* Overlay */}
                             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-6">
                                 <div className="flex justify-end space-x-2">
                                     {isAdmin && (
-                                        <button
-                                            onClick={(e) => { e.stopPropagation(); handleSetCover(img.url); }}
-                                            className="p-2 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full text-secondary transition-colors"
-                                            title="Set as Album Cover"
-                                        >
-                                            <ImageIcon className="w-4 h-4" />
-                                        </button>
+                                        <>
+                                            <button
+                                                onClick={(e) => { e.stopPropagation(); handleDelete(img.id); }}
+                                                className="p-2 bg-red-500/20 hover:bg-red-500/40 backdrop-blur-md rounded-full text-white transition-colors"
+                                                title="Delete Image"
+                                            >
+                                                <Trash2 className="w-4 h-4" />
+                                            </button>
+                                            <button
+                                                onClick={(e) => { e.stopPropagation(); handleSetCover(img.url); }}
+                                                className="p-2 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full text-secondary transition-colors"
+                                                title="Set as Album Cover"
+                                            >
+                                                <ImageIcon className="w-4 h-4" />
+                                            </button>
+                                        </>
                                     )}
                                     <button
                                         onClick={(e) => { e.stopPropagation(); handleDownload(img.url, img.title); }}
@@ -184,7 +204,7 @@ const Gallery = () => {
                             alt={selectedImg.title}
                             className="max-w-full max-h-full object-contain"
                         />
-                        <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+                        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center space-x-4">
                             <button
                                 onClick={(e) => { e.stopPropagation(); handleDownload(selectedImg.url, selectedImg.title); }}
                                 className="btn bg-white text-black flex items-center space-x-2 text-xs uppercase tracking-widest font-bold px-8"
@@ -192,6 +212,15 @@ const Gallery = () => {
                                 <Download className="w-4 h-4" />
                                 <span>Download High Res</span>
                             </button>
+                            {isAdmin && (
+                                <button
+                                    onClick={(e) => { e.stopPropagation(); handleDelete(selectedImg.id); }}
+                                    className="btn bg-red-600 text-white flex items-center space-x-2 text-xs uppercase tracking-widest font-bold px-8 hover:bg-red-700"
+                                >
+                                    <Trash2 className="w-4 h-4" />
+                                    <span>Delete</span>
+                                </button>
+                            )}
                         </div>
                     </motion.div>
                 )}

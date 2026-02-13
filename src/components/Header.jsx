@@ -23,7 +23,7 @@ const Header = () => {
             <div className="container mx-auto px-4 h-20 flex items-center justify-between">
                 <Link to="/" className="flex items-center space-x-2 group">
                     <Camera className="w-8 h-8 text-primary group-hover:rotate-12 transition-transform duration-300" />
-                    <span className="text-2xl font-serif font-bold tracking-tight">LUX STUDIO</span>
+                    <span className="text-2xl font-serif font-bold tracking-tight">DML Reddy studio</span>
                 </Link>
 
                 <nav className="hidden md:flex items-center space-x-8 text-sm font-medium uppercase tracking-widest">

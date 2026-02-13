@@ -7,7 +7,7 @@ const Footer = () => {
             <div className="container mx-auto px-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
                     <div>
-                        <h3 className="text-xl font-serif font-bold mb-6 italic">Lux Studio</h3>
+                        <h3 className="text-xl font-serif font-bold mb-6 italic">DML Reddy studio</h3>
                         <p className="text-secondary/60 text-sm max-w-xs leading-relaxed">
                             Capturing moments that last a lifetime. Professional photography studio specializing in portraits, weddings, and commercial work.
                         </p>
@@ -30,7 +30,7 @@ const Footer = () => {
                     </div>
                 </div>
                 <div className="mt-16 pt-8 border-t border-secondary/10 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[0.2em] text-secondary/30">
-                    <p>© 2026 LUX STUDIO. ALL RIGHTS RESERVED.</p>
+                    <p>© 2026 DML Reddy studio. ALL RIGHTS RESERVED.</p>
                     <p className="mt-4 md:mt-0">DESIGNED FOR EXCELLENCE</p>
                 </div>
             </div>

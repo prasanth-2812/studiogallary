@@ -10,7 +10,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/album/:id" element={<Gallery />} />
-          <Route path="/about" element={<div className="py-20 text-center font-serif text-3xl">About Lux Studio</div>} />
+          <Route path="/about" element={<div className="py-20 text-center font-serif text-3xl">About DML Reddy studio</div>} />
           <Route path="/contact" element={<div className="py-20 text-center font-serif text-3xl">Contact Us</div>} />
         </Routes>
       </Layout>
